@@ -4,6 +4,8 @@ import { defineConfig } from "wxt"
 // https://wxt.dev/api/config.html
 export default defineConfig({
   modules: ["@wxt-dev/module-react"],
+  // 숨김 폴더(.output)는 파인더·파일 선택 창에서 잘 안 보여서 output 으로 바꾼다
+  outDir: "output",
   vite: () => ({ plugins: [tailwindcss()] }),
   manifest: {
     name: "Dappalyzer",

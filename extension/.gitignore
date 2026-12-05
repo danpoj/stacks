@@ -1,4 +1,4 @@
 node_modules
-.output
+output
 .wxt
 web-ext.config.ts

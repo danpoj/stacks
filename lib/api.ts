@@ -355,7 +355,7 @@ const snapshotRoute = createRoute({
   path: "/stack",
   summary: "Detect a site's tech stack from a browser snapshot",
   description:
-    "Detects technologies from a page already rendered in a browser, as captured by the Dappalyzer Chrome extension. Unlike GET /stack this sees scripts added after load, JavaScript globals and XHR requests, and isn't affected by bot protection. JS and CSS files listed by the snapshot are fetched by the server.",
+    "Detects technologies from a page already rendered in a browser, as captured by the Stacks Chrome extension. Unlike GET /stack this sees scripts added after load, JavaScript globals and XHR requests, and isn't affected by bot protection. JS and CSS files listed by the snapshot are fetched by the server.",
   request: {
     body: { content: { "application/json": { schema: Snapshot } } },
   },
@@ -454,7 +454,7 @@ app.openapi(securityRoute, async (c) => {
 app.doc31("/openapi.json", (c) => ({
   openapi: "3.1.0",
   info: {
-    title: "Dappalyzer API",
+    title: "Stacks API",
     version: "1.0.0",
     description:
       "Uncover the frameworks, hosting, analytics and CDNs behind any website, and check its metadata and security headers.",
@@ -466,7 +466,7 @@ app.get(
   "/docs",
   Scalar({
     url: "/api/openapi.json",
-    pageTitle: "Dappalyzer API",
+    pageTitle: "Stacks API",
     darkMode: true,
   })
 )

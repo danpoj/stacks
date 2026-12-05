@@ -113,7 +113,7 @@ export function App() {
         {state.status === "loading" && <Loading step={state.step} />}
         {state.status === "unsupported" && (
           <Message title="Can't analyze this page">
-            Open a regular website (http or https) and click the Dappalyzer icon
+            Open a regular website (http or https) and click the Stacks icon
             again. Browser pages and the Chrome Web Store are off limits to
             extensions.
           </Message>
@@ -156,7 +156,7 @@ function Header({
     <header className="flex items-center gap-3 bg-neutral-950 px-5 py-5 text-white dark:border-b">
       <h1 className="min-w-0 flex-1">
         <Banner />
-        <span className="sr-only">Dappalyzer</span>
+        <span className="sr-only">Stacks</span>
       </h1>
       <IconButton onClick={onRefresh} disabled={loading} label="Analyze again">
         <svg
@@ -183,7 +183,7 @@ function Banner() {
   return (
     <pre
       aria-hidden
-      className="w-fit font-mono text-[5px] leading-[1.1] select-none"
+      className="w-fit font-mono text-[7px] leading-[1.1] select-none"
     >
       {BANNER.map((line, i) => (
         <div key={i}>

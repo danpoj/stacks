@@ -9,7 +9,7 @@ import {
 
 import { ThemeToggle } from "./theme-toggle"
 
-const REPO_URL = "https://github.com/danpoj/dappalyzer"
+const REPO_URL = "https://github.com/danpoj/stacks"
 
 const number = new Intl.NumberFormat("en-US")
 
@@ -76,7 +76,7 @@ export function SiteFooter() {
             href="/"
             className="font-mono text-sm font-semibold tracking-wide uppercase"
           >
-            Dappalyzer
+            Stacks
           </Link>
           <p className="text-sm text-muted-foreground">
             Detection rules and logos come from{" "}
@@ -148,7 +148,7 @@ export function SiteFooter() {
         </p>
         <div className="flex shrink-0 items-center gap-4">
           <p>
-            Dappalyzer is free software under the{" "}
+            Stacks is free software under the{" "}
             <a
               href={`${REPO_URL}/blob/main/LICENSE`}
               target="_blank"

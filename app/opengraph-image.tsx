@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og"
 
 import { BANNER } from "@/lib/banner"
 
-export const alt = "Dappalyzer — The web technology profiler"
+export const alt = "Stacks — The web technology profiler"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -15,10 +15,10 @@ const TAGLINE = "The web technology profiler"
 const PADDING = 72
 
 // 배너 한 칸 크기. 홈 배너의 Menlo(폭 0.6em, line-height 1.1) 비율을 따른다
-const CELL_W = 13
-const CELL_H = 24
-const STROKE = 1.5
-const GAP = 2.5 // 이중선 두 줄 사이 거리의 절반
+const CELL_W = 20
+const CELL_H = 37
+const STROKE = 2.25
+const GAP = 3.75 // 이중선 두 줄 사이 거리의 절반
 
 // 박스 그리기 문자를 폰트 대신 도형으로 그린다 (Satori 기본 폰트엔 해당 글리프가 없다)
 function cellPath(char: string, x: number, y: number): string | null {

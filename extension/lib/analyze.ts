@@ -7,7 +7,7 @@ export const API_URL: string =
   import.meta.env.WXT_API_URL ||
   (import.meta.env.DEV
     ? "http://localhost:3000"
-    : "https://dappalyzer.danpoj.site")
+    : "https://stacks.danpoj.site")
 
 // 서버 응답 형식 (lib/api.ts 의 Technology 스키마)
 export type Technology = {

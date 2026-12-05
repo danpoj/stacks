@@ -14,11 +14,11 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
-const SITE_NAME = "Dappalyzer"
+const SITE_NAME = "Stacks"
 const TAGLINE = "The web technology profiler"
 const DESCRIPTION =
   "Enter a URL to uncover the frameworks, hosting, analytics and CDNs behind any site. Matched against thousands of webappanalyzer fingerprints across HTML, headers, cookies and DNS."
-const REPO_URL = "https://github.com/danpoj/dappalyzer"
+const REPO_URL = "https://github.com/danpoj/stacks"
 
 // OG 이미지 같은 절대 URL 의 기준. Vercel 에서는 프로덕션 도메인을, 로컬에서는 dev 서버를 쓴다
 const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL

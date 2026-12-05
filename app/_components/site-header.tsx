@@ -3,7 +3,7 @@ import { IconBrandGithub } from "@tabler/icons-react"
 
 import { buttonVariants } from "@/components/ui/button"
 
-const REPO_URL = "https://github.com/danpoj/dappalyzer"
+const REPO_URL = "https://github.com/danpoj/stacks"
 
 export function SiteHeader() {
   return (
@@ -12,7 +12,7 @@ export function SiteHeader() {
         href="/"
         className="font-mono text-sm font-semibold tracking-wide uppercase"
       >
-        Dappalyzer
+        Stacks
       </Link>
       <nav className="flex items-center gap-1">
         <Link

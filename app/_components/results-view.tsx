@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 type View = "table" | "grid"
 
-const STORAGE_KEY = "dappalyzer:results-view"
+const STORAGE_KEY = "stacks:results-view"
 
 const DEFAULT_VIEW: View = "grid"
 

@@ -8,7 +8,8 @@ export default defineConfig({
   outDir: "output",
   vite: () => ({ plugins: [tailwindcss()] }),
   manifest: {
-    name: "Dappalyzer",
+    name: "Stacks — Website Technology Analyzer",
+    short_name: "Stacks",
     description:
       "See the frameworks, analytics, ads and CDNs behind the site you're on.",
     // activeTab: 툴바 아이콘을 누른 탭에만 잠깐 접근한다 (모든 사이트 권한을 요구하지 않는다)

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-6 pt-8 pb-16">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pt-8 pb-16">
       <section className="grid items-start gap-6 md:grid-cols-[auto_1fr] md:gap-16">
         <div className="flex flex-col gap-3">
           <h1 className="text-3xl font-semibold tracking-tight">{TITLE}</h1>

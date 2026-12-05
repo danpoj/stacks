@@ -107,39 +107,14 @@ function ApiUsage() {
   )
 }
 
-// 태그라인을 배너와 좌우 폭이 똑같게 그린다. 글꼴마다 글자 폭이 달라 CSS 로는 정확히 맞출 수 없어서,
-// SVG textLength 로 글자 간격을 늘려 viewBox 폭을 꽉 채우고 SVG 는 배너 폭으로 늘인다 (w-0 min-w-full: 열 폭 계산에는 끼지 않고 배너 폭만 따른다)
-function Tagline() {
-  return (
-    <p>
-      <span className="sr-only">The web technology profiler</span>
-      <svg
-        aria-hidden
-        viewBox="0 0 1000 42"
-        className="block w-0 min-w-full overflow-visible font-mono select-none"
-      >
-        <text
-          x="0"
-          y="41.5"
-          fontSize="58"
-          textLength="1000"
-          lengthAdjust="spacing"
-          fill="currentColor"
-        >
-          THE WEB TECHNOLOGY PROFILER
-        </text>
-      </svg>
-    </p>
-  )
-}
-
 function Hero() {
   return (
     <section className="grid items-start gap-10 md:grid-cols-[auto_1fr] md:gap-16">
-      {/* w-fit: 배너 폭이 이 열의 폭을 정하고, 태그라인은 그 폭에 맞춘다 */}
-      <div className="flex w-fit flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <Banner />
-        <Tagline />
+        <p className="font-mono text-lg tracking-wide uppercase">
+          The web technology profiler
+        </p>
       </div>
       <div className="flex flex-col gap-6">
         <p className="text-xl leading-snug text-balance text-muted-foreground [view-transition-name:hero-description] md:text-2xl">
@@ -156,7 +131,7 @@ function Hero() {
 
 export default function Page({ searchParams }: PageProps<"/">) {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-6 pt-8 pb-16">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pt-8 pb-16">
       {/* useSearchParams 는 요청 시점 데이터라 Suspense 가 필요하다. 정적 셸에는 히어로를 그대로 보여준다 */}
       <Suspense fallback={<Hero />}>
         <HideWhileAnalyzing>

@@ -103,8 +103,6 @@ function reducer(state: State, action: Action): State {
 }
 
 const STORAGE_KEY = "stacks:pixel-favicon"
-// 이름을 Dappalyzer 에서 Stacks 로 바꾸기 전의 키. 예전에 그리던 그림을 잃지 않도록 새 키가 없을 때만 읽는다
-const LEGACY_STORAGE_KEY = "dappalyzer:pixel-favicon"
 const DEFAULT_SIZE: GridSize = 16
 
 // 새로고침해도 그리던 그림이 남도록 localStorage 에서 불러온다.
@@ -114,11 +112,7 @@ function init(): State {
   let saved: Drawing = empty
   if (typeof window !== "undefined") {
     try {
-      const parsed = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) ??
-          localStorage.getItem(LEGACY_STORAGE_KEY) ??
-          "null"
-      )
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null")
       if (
         GRID_SIZES.includes(parsed?.size) &&
         Array.isArray(parsed.pixels) &&

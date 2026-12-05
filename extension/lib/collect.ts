@@ -11,18 +11,28 @@ export type PageData = {
   xhr: string[]
 }
 
-// 확장의 격리된 환경(ISOLATED world)에서 실행: DOM, 쿠키, 네트워크 기록, 문서 응답 헤더를 모은다
-export async function collectPage(maxHtml: number): Promise<PageData> {
+// 확장의 격리된 환경(ISOLATED world)에서 실행: DOM, 쿠키, 네트워크 기록, 문서 응답 헤더를 모은다.
+// valueCookies: 규칙이 값까지 보는 쿠키 이름(소문자, /api/stack/globals). 나머지 쿠키는 이름만 보낸다
+export async function collectPage(
+  maxHtml: number,
+  valueCookies: string[]
+): Promise<PageData> {
   // 서버는 2048자가 넘는 URL 을 버리므로 보내지 않는다 (광고 스크립트에 아주 긴 쿼리가 붙는 경우가 있다)
   const http = (u: string) => u.length <= 2048 && /^https?:\/\//i.test(u)
 
   // 처음 HTML 이 아니라 지금 렌더링된 DOM 을 보낸다 (나중에 추가된 태그까지 포함)
   const html = document.documentElement.outerHTML.slice(0, maxHtml)
 
+  // 세션 쿠키 같은 값이 서버로 가지 않도록, 대부분의 쿠키는 값을 비우고 이름만 보낸다
+  const keepValue = new Set(valueCookies)
   const cookies: Record<string, string> = {}
   for (const pair of document.cookie.split(";")) {
     const i = pair.indexOf("=")
-    if (i > 0) cookies[pair.slice(0, i).trim()] = pair.slice(i + 1).trim()
+    if (i <= 0) continue
+    const name = pair.slice(0, i).trim()
+    cookies[name] = keepValue.has(name.toLowerCase())
+      ? pair.slice(i + 1).trim()
+      : ""
   }
 
   // Resource Timing: 페이지가 지금까지 불러온 리소스. 태그 관리자가 나중에 넣은 스크립트와 XHR 도 여기 남는다

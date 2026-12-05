@@ -43,21 +43,19 @@ export async function analyzeTab(
   onStep?: (step: "reading" | "matching") => void
 ) {
   onStep?.("reading")
-  // 전역 변수 목록은 서버가 하루 동안 캐시하라고 알려 주므로 브라우저 HTTP 캐시가 재사용한다
-  const [globals, [page]] = await Promise.all([
-    fetch(`${API_URL}/api/stack/globals`).then((r) =>
-      json<{ globals: string[] }>(r)
-    ),
-    browser.scripting
-      .executeScript({
-        target: { tabId },
-        func: collectPage,
-        args: [MAX_HTML],
-      })
-      .catch(() => {
-        throw new UnsupportedPageError()
-      }),
-  ])
+  // 읽을 전역 변수와 값을 보낼 쿠키 목록. 서버가 하루 동안 캐시하라고 알려 주므로 브라우저 HTTP 캐시가 재사용한다
+  const globals = await fetch(`${API_URL}/api/stack/globals`).then((r) =>
+    json<{ globals: string[]; cookies?: string[] }>(r)
+  )
+  const [page] = await browser.scripting
+    .executeScript({
+      target: { tabId },
+      func: collectPage,
+      args: [MAX_HTML, globals.cookies ?? []],
+    })
+    .catch(() => {
+      throw new UnsupportedPageError()
+    })
   const [js] = await browser.scripting.executeScript({
     target: { tabId },
     world: "MAIN",

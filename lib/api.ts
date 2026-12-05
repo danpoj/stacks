@@ -4,7 +4,7 @@
 // - GET /api/metadata?url=... 메타데이터만 (HTML 과 manifest 정도만 받아서 빠르다)
 // - GET /api/security?url=... 보안 헤더·쿠키 점검만 (HTML 하나만 받아서 빠르다)
 // - POST /api/stack           브라우저(크롬 확장)가 보낸 페이지 스냅샷으로 기술 스택 탐지
-// - GET /api/stack/globals    스냅샷에 담을 전역 변수 경로 목록
+// - GET /api/stack/globals    스냅샷에 담을 전역 변수 경로와 값을 보낼 쿠키 이름 목록
 // - GET /api/openapi.json     OpenAPI 3.1 스펙 (라우트 정의에서 자동 생성)
 // - GET /api/docs             Scalar 문서 UI
 
@@ -18,6 +18,7 @@ import {
   analyzeSite,
   analyzeSnapshot,
   detectStack,
+  cookieValueNames,
   jsGlobals,
 } from "@/lib/detect"
 
@@ -257,7 +258,11 @@ const Snapshot = z
     }),
     cookies: z
       .record(z.string(), z.string())
-      .openapi({ description: "Cookies readable from document.cookie" }),
+      .openapi({
+        description:
+          "Cookies readable from document.cookie. Send the value only for the names listed by /api/stack/globals and an empty string for the rest: most rules only check that a cookie exists.",
+        example: { _ga: "", pll_language: "en" },
+      }),
     scriptSrc: z.array(z.string()).max(5000).openapi({
       description:
         "Script URLs loaded by the page, including ones added after load. Entries that aren't http(s) URLs or are longer than 2048 characters are ignored.",
@@ -280,6 +285,11 @@ const Snapshot = z
 const GlobalsResult = z
   .object({
     globals: z.array(z.string()).openapi({ example: ["pbjs.version"] }),
+    cookies: z.array(z.string()).openapi({
+      description:
+        "Lowercase cookie names whose value fingerprints check. Other cookies are matched by name alone",
+      example: ["pll_language"],
+    }),
   })
   .openapi("GlobalsResult")
 
@@ -374,13 +384,13 @@ const snapshotRoute = createRoute({
 const globalsRoute = createRoute({
   method: "get",
   path: "/stack/globals",
-  summary: "List the JavaScript globals a snapshot should read",
+  summary: "List the globals and cookie values a snapshot should read",
   description:
-    "Property paths on window (for example pbjs.version) that fingerprints check. A snapshot reports the value of each one that exists on the page.",
+    "Property paths on window (for example pbjs.version) that fingerprints check, and the cookies whose value they check. A snapshot reports the value of each global that exists on the page, and cookie values only for the listed cookies.",
   responses: {
     200: {
       content: { "application/json": { schema: GlobalsResult } },
-      description: "Global variable paths",
+      description: "Global variable paths and cookie names",
     },
   },
 })
@@ -428,7 +438,7 @@ app.openapi(snapshotRoute, async (c) => {
 app.openapi(globalsRoute, (c) => {
   // 규칙 데이터는 배포 때만 바뀌므로 하루 동안 캐시해도 된다
   c.header("cache-control", "public, max-age=86400")
-  return c.json({ globals: jsGlobals() }, 200)
+  return c.json({ globals: jsGlobals(), cookies: cookieValueNames() }, 200)
 })
 
 app.openapi(metadataRoute, async (c) => {

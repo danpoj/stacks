@@ -661,13 +661,29 @@ export function jsGlobals(): string[] {
   return globals
 }
 
+// 규칙이 값까지 보는 쿠키 이름 (소문자). 확장은 이 쿠키만 값을 보내고, 나머지는 이름만 보낸다.
+// 대부분의 쿠키 규칙은 이름만 본다 (패턴이 비어 있다). 세션 쿠키 같은 값을 서버로 보내지 않기 위해서다
+let cookieValues: string[] | undefined
+export function cookieValueNames(): string[] {
+  cookieValues ??= [
+    ...new Set(
+      technologies().list.flatMap((t) =>
+        t.cookies
+          .filter((k) => k.patterns.some((p) => p.regex.source !== "(?:)"))
+          .map((k) => k.key)
+      )
+    ),
+  ].sort()
+  return cookieValues
+}
+
 // 사용자 브라우저에서 이미 렌더링된 페이지를 그대로 받으므로 봇 차단을 겪지 않고,
 // 태그 관리자가 나중에 넣은 스크립트·전역 변수·XHR 까지 볼 수 있다
 export type Snapshot = {
   url: string
   html: string // 렌더링된 DOM (document.documentElement.outerHTML)
   headers: Record<string, string> // 문서 응답 헤더 (같은 출처로 다시 요청해서 읽은 값)
-  cookies: Record<string, string> // document.cookie (HttpOnly 쿠키는 빠진다)
+  cookies: Record<string, string> // document.cookie (HttpOnly 쿠키는 빠진다). cookieValueNames() 밖의 쿠키는 값이 빈 문자열이다
   scriptSrc: string[] // DOM 과 Resource Timing 에서 모은 스크립트 URL
   xhr: string[] // XHR / fetch 요청 호스트 이름
   js: Record<string, string> // jsGlobals() 경로 중 페이지에 있던 것의 값

@@ -26,6 +26,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
         href: `${REPO_URL}/blob/main/LICENSE`,
         external: true,
       },
+      { label: "Privacy policy", href: "/privacy" },
     ],
   },
   {

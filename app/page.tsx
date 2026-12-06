@@ -305,16 +305,20 @@ function TechName({ tech: t }: { tech: Detected }) {
 
 function TechIcon({ tech }: { tech: Detected }) {
   return (
-    // SVG 는 next/image 로도 최적화되지 않으므로 그냥 img 를 쓴다
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={iconUrl(tech.icon)}
-      alt=""
-      width={40}
-      height={40}
-      loading="lazy"
-      className="size-9 shrink-0 object-contain"
-    />
+    // 바탕과 비슷한 색의 로고도 보이도록 타일 위에 올린다 (익스텐션 팝업과 같은 배경).
+    // 라이트 모드는 옅은 반투명 회색, 다크 모드는 검은 로고(GitHub 등)도 보일 만큼만 밝은 반투명 회색
+    <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-neutral-900/[0.03] p-2 dark:bg-white/10">
+      {/* SVG 는 next/image 로도 최적화되지 않으므로 그냥 img 를 쓴다 */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={iconUrl(tech.icon)}
+        alt=""
+        width={28}
+        height={28}
+        loading="lazy"
+        className="size-7 object-contain"
+      />
+    </span>
   )
 }
 

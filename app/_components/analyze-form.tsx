@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/input-group"
 
 import { BrandMark } from "./brand-mark"
+import { CHROME_STORE_URL } from "./extension-promo"
 
 // next/form 은 클라이언트 내비게이션(transition)으로 /?url= 로 이동해 ViewTransition 이 동작한다
 export function AnalyzeForm() {
@@ -41,6 +42,20 @@ export function AnalyzeForm() {
           </Suspense>
         </InputGroupAddon>
       </InputGroup>
+      {/* 서버에서 받아 온 HTML 만 보므로, 실제 브라우저에서 도는 확장보다 놓치는 게 많다 */}
+      <p className="mt-2 text-xs text-muted-foreground">
+        The web version only sees what the server returns, so results may be
+        incomplete. For the most accurate results, use the{" "}
+        <a
+          href={CHROME_STORE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-foreground"
+        >
+          Chrome extension
+        </a>
+        .
+      </p>
     </Form>
   )
 }

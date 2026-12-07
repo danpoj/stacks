@@ -1,6 +1,7 @@
 import { Suspense, ViewTransition } from "react"
 import {
   IconAlertTriangle,
+  IconArrowUpRight,
   IconShieldX,
   IconWorldOff,
 } from "@tabler/icons-react"
@@ -30,6 +31,7 @@ import { analyzeSite, type Detected } from "@/lib/detect"
 
 import { AnalyzeForm } from "./_components/analyze-form"
 import { AnalyzingStatus } from "./_components/analyzing-status"
+import { ExtensionPromo } from "./_components/extension-promo"
 import { HideWhileAnalyzing } from "./_components/hide-while-analyzing"
 import { MetadataReport } from "./_components/metadata-report"
 import { PopularSites } from "./_components/popular-sites"
@@ -98,9 +100,10 @@ function ApiUsage() {
           href="/api/docs"
           target="_blank"
           rel="noreferrer"
-          className="text-foreground underline-offset-4 hover:underline"
+          className="flex items-center gap-1 text-foreground underline-offset-4 hover:underline"
         >
-          API docs →
+          API docs
+          <IconArrowUpRight className="size-4" />
         </a>
       </div>
     </div>
@@ -115,6 +118,9 @@ function Hero() {
         <p className="font-mono text-lg tracking-wide uppercase">
           The web technology profiler
         </p>
+        <div className="mt-4">
+          <ExtensionPromo />
+        </div>
       </div>
       <div className="flex flex-col gap-6">
         <p className="text-xl leading-snug text-balance text-muted-foreground [view-transition-name:hero-description] md:text-2xl">
